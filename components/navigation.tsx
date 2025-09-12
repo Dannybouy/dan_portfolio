@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Button } from "./ui/button";
 
 const routes = [
@@ -31,13 +31,8 @@ export function Navigation() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [copyText, setCopyText] = useState("Copy");
-  const [mounted, setMounted] = useState(false);
 
   const email = "danielokpara29@gmail.com";
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
 
   const handleEmailCopy = async () => {
     await navigator.clipboard.writeText(email);
@@ -49,30 +44,29 @@ export function Navigation() {
 
   return (
     <>
-      {mounted && (
-        <section className="w-full border-b py-3 flex gap-4 justify-center">
-          <div className="flex gap-4 justify-center items-center">
-            <p className="text-[13px] md:text-sm">{email}</p>
-            <Button
-              variant="outline"
-              onClick={handleEmailCopy}
-              className="font-mono"
-            >
-              {copyText}
-            </Button>
-          </div>
-          <Link
-            href="/OKPARA_DANIEL_CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            download
+      <section className="w-full border-b py-3 flex gap-4 justify-center">
+        <div className="flex gap-4 justify-center items-center">
+          <p className="text-[13px] md:text-sm">{email}</p>
+          <Button
+            variant="outline"
+            onClick={handleEmailCopy}
+            className="font-mono"
           >
-            <Button variant="outline" className="font-mono">
-              CV
-            </Button>
-          </Link>
-        </section>
-      )}
+            {copyText}
+          </Button>
+        </div>
+        <Link
+          href="/OKPARA_DANIEL_CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          download
+        >
+          <Button variant="outline" className="font-mono">
+            CV
+          </Button>
+        </Link>
+      </section>
+
       <header className="sticky top-0 z-50 w-full bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border">
         <div className="max-w-screen-2xl mx-auto px-6 lg:px-8">
           <div className="flex h-14 items-center justify-between">

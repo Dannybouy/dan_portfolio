@@ -5,6 +5,7 @@ import Image, { StaticImageData } from "next/image";
 import Link from "next/link";
 import BankOfAnthos from "../../public/images/anthos/cymbal-logo.png";
 import SkimlessLogo from "../../public/images/skimless-favicon.png";
+import Hok from "../../public/images/hok/new-hok-logo.svg";
 
 export const metadata = SEOMetadata({
   title: "Projects",
@@ -46,7 +47,7 @@ const projects: Project[] = [
       "AI",
       "LangChain",
     ],
-  },  
+  },
   {
     name: "Bank of Anthos",
     description:
@@ -57,13 +58,23 @@ const projects: Project[] = [
     slug: "bank-of-anthos",
     technologies: ["Java", "Python", "GCP", "Javascript", "PostgreSQL"],
   },
+  {
+    name: "Home of Korean Beauty",
+    description:
+      "An E-commerce platform where users can explore and purchase the best of Korean beauty products and trends.",
+    link: "https://homeofkoreanbeauty.com/",
+    logo: Hok,
+    logoBackground: "bg-indigo-500",
+    slug: "home-of-korean-beauty",
+    technologies: ["NextJS", "Typescript", "React-Query", "Shopify API", "GraphQL"],
+  },
 ];
 
 function ProjectCard({ project }: { project: Project }) {
   return (
-    <div className="grou relative flex flex-col items-start rounded">
+    <div className="group relative flex flex-col items-start rounded">
       <div className="relative z-10 flex size-8 items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0">
-        <Image src={project.logo} alt={project.name} width={52} height={52} />
+        <Image src={project.logo} alt={project.name} width={32} height={32} />
       </div>
       <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
         {project.name}
@@ -87,6 +98,8 @@ function ProjectCard({ project }: { project: Project }) {
         <Link
           href={project.link as Url}
           className="flex items-center text-teal-500 font-mono mt-4 underline underline-offset-2"
+          target="_blank"
+          rel="noopener noreferrer"
         >
           Live
           <ArrowUpRight className="ml-1 h-4 w-4" />

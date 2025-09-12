@@ -1,0 +1,88 @@
+---
+name: Hok Beauty Webstore
+description: An E-commerce platform where users can explore and purchase the best of Korean beauty products and trends.
+logo: /images/hok/new-hok-logo.svg
+video: 
+technologies:
+  - NextJS
+  - Typescript
+  - React-Query
+  - Shopify API
+  - GraphQL
+links:
+  - href: https://homeofkoreanbeauty.com/
+    label: Website
+    icon: Globe
+gallery:
+  - src: /images/hok/hok-img-1.png
+    alt: Hok image 1
+    caption: Hok image 1
+  - src: /images/hok/hok-img-2.png
+    alt: Hok image 2
+    caption: Hok image 2
+  - src: /images/hok/hok-img-3.png
+    alt: Hok image 3
+    caption: Hok image 3
+  - src: /images/hok/hok-img-4.png
+    alt: Hok image 4
+    caption: Hok image 4
+architecture:
+  diagram: /
+techStack:
+  - name: NextJS & TypeScript
+    description: For building robust, type-safe user interfaces
+  - name: React-Query
+    description: Efficient data-fetching and caching layer for dynamic pages and product listings
+  - name: Shopify API
+    description: Fetches real-time product data and manages cart, checkout, and inventory operations
+  - name: GraphQL
+    description: Provides structured, efficient queries to retrieve deeply nested data from Shopify
+---
+
+## Overview
+
+**Hok Beauty Webstore** is an e-commerce platform designed for skincare enthusiasts seeking premium Korean beauty products. Built to reflect the elegant minimalism associated with Korean skincare, the platform offers a smooth and fast shopping experience, showcasing a curated selection of cleansers, moisturizers, sunscreens, and serums from reputable K-beauty brands.
+
+The goal was to create a modern and performant storefront that feels luxurious, yet highly functional—especially optimized for mobile shoppers. From browsing categories to completing orders, every touchpoint was designed with user delight and product discovery in mind.
+
+Key features include:
+
+- Dynamic product listing and filtering
+- Responsive design optimized for mobile
+- Real-time inventory display
+- Shopify-powered cart and checkout experience
+
+## Methodology
+
+This project uses a modern Jamstack architecture built with **Next.js** and **TypeScript** to ensure scalable, type-safe development. The frontend consumes data from **Shopify Storefront API** via **GraphQL**, allowing fine-grained queries for products, collections, variants, and pricing.
+
+For efficient and optimized data-fetching, I integrated **React Query** alongside **Next.js Server Actions**. This approach ensures:
+
+- Cached product and collection data to reduce redundant API calls
+- Smooth client-side transitions between categories and products
+- Graceful fallback states during loading and refetches
+
+The combination of **React Query** and **Next.js Server Actions** provided an excellent developer experience while improving site performance, especially during repeated navigation events or filtering actions.
+
+## Challenges
+
+One notable challenge was integrating **GraphQL** with **TypeScript**, as Shopify's GraphQL responses are deeply nested and not automatically type-safe. This required custom type generation and occasional manual overrides to handle more dynamic data structures.
+
+Other hurdles included:
+
+- Shopify’s rate-limiting and query complexity thresholds, which required query optimization and careful pagination.
+- Ensuring data consistency between the Shopify backend and the frontend cache, especially for time-sensitive operations like inventory updates.
+- Handling Shopify’s client-side checkout redirection without breaking the React SPA experience.
+
+## Results
+
+The final product delivers a smooth, responsive, and elegant shopping experience tailored to beauty-focused consumers. Page transitions feel native, load times are minimal, and users can browse and purchase products without friction.
+
+This project significantly strengthened my skills in:
+
+- Headless commerce integration  
+- Efficient API data fetching and caching  
+- Handling real-world GraphQL schema complexities  
+- Building production-grade frontend architecture for modern e-commerce
+
+It has also become a functional, live production site now used daily by customers across Nigeria.

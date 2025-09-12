@@ -37,7 +37,7 @@ export default async function ProjectPage({
                 <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full shadow-md shadow-zinc-800/5 ring-1 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:ring-0">
                   <Image
                     src={project.logo}
-                    alt=""
+                    alt="project logo"
                     className="h-8 w-8"
                     width={32}
                     height={32}
@@ -68,7 +68,7 @@ export default async function ProjectPage({
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="group inline-flex items-center gap-2 text-sm font-medium text-zinc-800 hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
+                    className="group inline-flex items-center gap-2 text-sm font-medium text-zinc-800 hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500 transition-colors ease-in-out duration-100 p-2 border rounded-md border-zinc-300 dark:border-zinc-700 hover:shadow-sm hover:shadow-zinc-800/10"
                   >
                     {link.label}
                   </Link>
@@ -110,7 +110,7 @@ export default async function ProjectPage({
                     allowFullScreen
                   ></iframe>
                 </div>
-                <div className="prose dark:prose-invert">
+                <div className="prose prose-stone dark:prose-invert prose-li:font-mono">
                   <MDXContent content={project.content} />
                 </div>
               </TabsContent>
