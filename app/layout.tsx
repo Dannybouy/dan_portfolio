@@ -1,52 +1,52 @@
-import { Footer } from "@/components/footer";
-import { Navigation } from "@/components/navigation";
-import { SEOMetadata } from "@/components/seo-metadata";
-import { ThemeProvider } from "@/components/theme-provider";
+import type { Metadata } from "next";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
-import { Inter, Space_Mono, Unbounded } from "next/font/google";
-import { Toaster } from "react-hot-toast";
+import { Header, Footer } from "@/components/chrome";
+import { profile, nav } from "@/lib/portfolio";
 import "./globals.css";
 
-const inter = Inter({ subsets: ["latin"] });
-const spaceMono = Space_Mono({
-  weight: ["400", "700"],
-  subsets: ["latin"],
-  variable: "--font-space-mono",
+const inter = localFont({
+  src: "./fonts/Inter.woff2",
+  weight: "100 900",
+  variable: "--sans",
 });
-const unbounded = Unbounded({
-  subsets: ["latin"],
-  variable: "--font-unbounded",
+const beni = localFont({
+  src: "./fonts/BeniBold.woff2",
+  weight: "700",
+  variable: "--display",
 });
-
-export const metadata = SEOMetadata({
-  title: "Home",
-  description: "Daniel Okpara - Software Engineer, and Developer.",
-});
-
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export const metadata: Metadata = {
+  title: {
+    default: profile.name + " · " + profile.title,
+    template: "%s · " + profile.name,
+  },
+  description: profile.description,
+};
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={[
+        inter.variable,
+        beni.variable,
+        "scroll-pt-7.5 motion-safe:scroll-smooth",
+      ].join(" ")}
+    >
       <body
-        className={`${inter.className} ${spaceMono.variable} ${unbounded.variable} min-h-screen bg-background antialiased`}
+        id="top"
+        className="bg-white font-sans text-[16px] leading-[25px] font-normal tracking-[-0.2px] text-body antialiased selection:bg-[#ffd4dc] selection:text-[#111] has-[dialog[open]]:overflow-hidden has-[main>[data-project]]:[&>header]:hidden has-[main>[data-project]]:[&>footer]:hidden [&_button]:cursor-pointer [&_:focus-visible]:outline-2 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-accent motion-reduce:[&_*]:transition-none"
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="system"
-          enableSystem
-          disableTransitionOnChange
+        <a
+          className="fixed -top-[100px] left-5 z-20 bg-[#111] p-2.5 text-white focus:top-2.5 print:hidden"
+          href="#main"
         >
-          <div className="flex flex-col min-h-screen">
-            <Navigation />
-            <Toaster position="top-center" />
-            <main className="flex-grow">{children}</main>
-            <Footer />
-          </div>
-          <Analytics />
-        </ThemeProvider>
+          {nav.skip}
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
+        <Analytics />
       </body>
     </html>
   );
