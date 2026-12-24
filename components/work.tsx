@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { Pause, Play, ArrowUpRight, Search } from "lucide-react";
+import { Pause, Play, Search } from "lucide-react";
 import { gallery, sites, type Site, projects } from "@/lib/portfolio";
 import { ProjectLink, ProjectOverlay, useOpenProject } from "./project-viewer";
 import { Track } from "./track";
@@ -87,10 +87,6 @@ function Preview({
         }
       >
         <Walkthrough path={path} paused={paused} />
-        <span className="absolute bottom-[18px] left-1/2 flex -translate-x-1/2 translate-y-3 items-center gap-[7px] rounded-full bg-[#18181adc] px-[17px] py-[11px] text-[14px] whitespace-nowrap text-white opacity-0 transition duration-300 ease-out-quart group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-          <ArrowUpRight size={15} />
-          {site.name}
-        </span>
       </span>
       {caption && (
         <span className={captionStyle}>
@@ -143,7 +139,9 @@ export function Works() {
     return fields.join(" ").toLowerCase().includes(search.trim().toLowerCase());
   }
   const filtered = sites.filter(
-    (s) => category !== categories[2] && matches(s.name, s.type, s.detail),
+    (s) =>
+      category !== categories[2] &&
+      matches(s.name, s.type, s.detail, s.stack ?? ""),
   );
   const studies = projects.filter(
     (p) =>

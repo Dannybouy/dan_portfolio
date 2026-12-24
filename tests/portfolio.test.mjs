@@ -6,7 +6,6 @@ import nextConfig from "../next.config.mjs";
 const root = ".next/server/app";
 const pages = new Map([
   ["/", "index.html"],
-  ["/resume", "resume.html"],
   ["/works", "works.html"],
   ["/about", "about.html"],
 ]);
@@ -127,7 +126,52 @@ test("every direct project page includes close and navigation controls", () => {
       assert.ok(story.includes('aria-label="' + label + '"'), path);
     assert.match(story, /aria-keyshortcuts="Backspace Delete Escape"/);
     assert.match(story, /<article\b/);
+    const hero = story.match(/<article\b[^>]*>\s*<section\b[^>]*>(.*?)<\/section>/s)?.[1];
+    assert.ok(hero, path);
+    assert.ok(hero.includes('aria-label="Tools"'), path);
+    assert.ok(!hero.includes(">Tools</p>"), path);
+    assert.ok(!story.includes(">Tools</h2>"), path);
   }
+});
+
+test("public project repositories and AgentPay details are rendered", () => {
+  for (const [path, repo] of [
+    ["/projects/hok", "https://github.com/Dannybouy/hokecommerce"],
+    ["/projects/mojito", "https://github.com/Dannybouy/mojito-landing"],
+    ["/projects/savi-design-studio", "https://github.com/Dannybouy/savidesignstudio"],
+    ["/projects/bank-of-anthos", "https://github.com/Dannybouy/group-3-hackathon"],
+  ]) {
+    const story = read(path);
+    assert.ok(story.includes('href="' + repo + '"'), path);
+  }
+  const agentPay = read("/projects/agentpay");
+  for (const term of ["AgentPay", "Golang", "Nomba", "Paystack", "Bachs"]) {
+    assert.ok(agentPay.includes(term), term);
+  }
+});
+
+test("the about page renders the draggable photo carousel and compact experiences", () => {
+  const aboutHtml = read("/about");
+  assert.ok(aboutHtml.includes('data-slot="arc-flow-carousel"'));
+  assert.ok(aboutHtml.includes('data-slot="arc-flow-carousel-stage"'));
+  for (let i = 1; i <= 8; i += 1) {
+    assert.ok(aboutHtml.includes('src="/images/' + i + '.webp"'), `photo ${i}`);
+  }
+  assert.ok(!aboutHtml.includes("Outside engineering"));
+  assert.ok(aboutHtml.includes("Experiences"));
+  for (const text of [
+    "Jun 2026 – Present",
+    "Software Engineer",
+    "SEND Freight (YC W20)",
+    "Feb – May 2025",
+    "Software Engineering Trainee",
+    "Moniepoint Group",
+  ]) {
+    assert.ok(aboutHtml.includes(text), text);
+  }
+  assert.ok(!aboutHtml.includes("School platform rebuild"));
+  assert.ok(!aboutHtml.includes('aria-label="Back to home"'));
+  assert.ok(!read("/works").includes('aria-label="Back to home"'));
 });
 
 test("the homepage bio includes four paragraphs and all three linked logos", () => {

@@ -6,7 +6,8 @@ const nextConfig = {
       ["/contact", "/#contact"],
       ["/projects", "/works"],
       ["/articles/:path*", "/works"],
-      ["/OKPARA_DANIEL_CV.pdf", "/resume"],
+      ["/projects/home-of-korean-beauty", "/projects/hok"],
+      ["/projects/payment-agent", "/projects/agentpay"],
     ].map(([source, destination]) => ({
       source,
       destination,

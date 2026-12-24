@@ -1,9 +1,7 @@
 "use client";
 
-import { softButton } from "./styles";
-
-import { useRouter } from "next/navigation";
-import { X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Check, Copy, X } from "lucide-react";
 import { Button } from "./ui/button";
 import {
   Tooltip,
@@ -11,8 +9,6 @@ import {
   TooltipTrigger,
   TooltipProvider,
 } from "./ui/tooltip";
-import { useEffect, useState } from "react";
-import { Check, Copy, Printer } from "lucide-react";
 import { email, nav, gallery } from "@/lib/portfolio";
 
 export function CopyEmail() {
@@ -49,16 +45,6 @@ export function CopyEmail() {
   );
 }
 
-export function PrintResume() {
-  return (
-    <button
-      className={softButton + " print:hidden"}
-      onClick={() => window.print()}
-    >
-      <Printer size={16} /> {nav.print}
-    </button>
-  );
-}
 export function CloseButton({
   onClose,
   label = gallery.close,
@@ -124,20 +110,4 @@ export function useWorkKeys(
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [close, move]);
-}
-
-export function Back({ inset = false }: { inset?: boolean }) {
-  const router = useRouter();
-  const close = () => router.push("/");
-  useWorkKeys(close);
-  return (
-    <div
-      className={
-        "absolute top-[52px] z-10 phone:top-[77px] " +
-        (inset ? "left-gutter" : "left-0")
-      }
-    >
-      <CloseButton onClose={close} label={gallery.back} />
-    </div>
-  );
 }

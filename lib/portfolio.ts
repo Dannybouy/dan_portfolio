@@ -4,10 +4,10 @@ export const linkedin = "https://www.linkedin.com/in/daniel-okpara/";
 
 export const roles = [
   {
-    company: "School platform rebuild",
-    role: "Lead Developer",
-    dates: "2026",
-    text: "I’m leading the rebuild of a school platform that first launched in 2023. I own the frontend, work with the backend engineers on API contracts and guide a junior frontend developer as we replace the original workflows.",
+    company: "SEND Freight (YC W20)",
+    role: "Software Engineer",
+    dates: "Jun 2026 – Present",
+    text: "I build customer-facing interfaces and REST APIs, and I’m improving the harness for our AI product.",
   },
   {
     company: "Moniepoint Group",
@@ -58,6 +58,7 @@ export const projects = [
       href: "https://www.youtube.com/watch?v=CVOk59blzjk",
       label: "Watch the demo",
     },
+    repo: null,
     sections: [
       [
         "It started with my lecture notes",
@@ -74,7 +75,7 @@ export const projects = [
     ],
   },
   {
-    slug: "home-of-korean-beauty",
+    slug: "hok",
     name: "Home of Korean Beauty",
     category: "E-commerce",
     year: "2025",
@@ -91,6 +92,7 @@ export const projects = [
       href: "https://www.homeofkoreanbeauty.com/",
       label: "Visit the store",
     },
+    repo: github + "/hokecommerce",
     sections: [
       [
         "From browsing to buying",
@@ -107,30 +109,31 @@ export const projects = [
     ],
   },
   {
-    slug: "payment-agent",
-    name: "Payment agent",
+    slug: "agentpay",
+    name: "AgentPay",
     category: "Payment prototype",
     year: "2026",
-    role: "Independent experiment",
-    stack: "Nomba sandbox, checkout API, signed webhooks",
+    role: "Backend Engineer",
+    stack: "Golang, Nomba, Paystack, Bachs, Checkout APIs, Signed Webhooks",
     intro:
-      "A checkout experiment for a cake shop that takes orders over WhatsApp.",
+      "An experiment testing whether an AI agent can generate checkout links and reliably confirm orders on its own.",
     cover: null,
     image: null,
     caption: "",
     link: null,
+    repo: null,
     sections: [
       [
-        "When can the shop start baking?",
-        "I wanted to know whether a chat assistant could collect payment for an order and tell the shop when it was safe to start work. I began with the part where a wrong answer costs money, confirming that an order has actually been paid.",
+        "Confirming payment before accepting an order",
+        "One common friction point for merchants in Nigeria is order confirmation: after a customer pays, someone still has to wait and verify that the money has actually entered the account before accepting the order. I wanted to test whether an AI agent could generate a checkout link for an order and confirm payment on its own. I used a cake shop as a test scenario to ground the experiment, rather than building a product only for bakeries.",
       ],
       [
-        "One order, three outcomes",
-        "I generated a ₦4,200 checkout link in Nomba’s sandbox. I tried a successful card, a declined card and a bank transfer where the customer clicked “I have made the payment” without sending money. For each case I compared the checkout screen with the provider’s status check and the events sent to my local receiver.",
+        "Three providers, sandboxes and real funds",
+        "I built the backend in Go and integrated the checkout APIs and signed webhooks of three payment providers: Nomba’s sandbox, Paystack and Bachs. For each provider, the service passes in the order details, generates a checkout link and listens for webhook events across both successful and failed transactions. Not all testing stayed in sandboxes—with Bachs, I integrated the live API and ran an actual transaction with real funds to see how the flow behaved in practice.",
       ],
       [
-        "A click isn’t a receipt",
-        "I verified the signatures on the card success and failure events. The unpaid transfer showed why a message from the buyer can’t be the final check. The next step is to handle duplicate events and delayed transfers before connecting the flow to a live conversation. All tests used sandbox funds.",
+        "Two checks before confirming an order",
+        "Comparing each provider’s checkout UI and confirmation flow showed why a buyer’s click or a single signal isn’t enough to accept an order. For every transaction, the backend runs two checks—verifying the signed webhook payment event and checking the order’s payment status against the provider—so both agree before the agent confirms the order.",
       ],
     ],
   },
@@ -146,7 +149,8 @@ export const projects = [
     cover: "/images/anthos/1.png",
     image: "/images/anthos/bank-of-anthos-architecture.png",
     caption: "How the services fit together in the team’s deployment.",
-    link: { href: github + "/group-3-hackathon", label: "View the code" },
+    link: null,
+    repo: github + "/group-3-hackathon",
     sections: [
       [
         "Starting with a working bank",
@@ -182,6 +186,7 @@ export type Site = {
   type: string;
   detail: string;
   url: string;
+  repo?: string;
   year?: string;
   role?: string;
   stack?: string;
@@ -197,6 +202,8 @@ export const sites: Site[] = [
     name: "School of Tyrannus",
     url: "https://tyrannus-web.schooloftyrannus144k.workers.dev/",
     type: "Education",
+    year: "2026",
+    stack: "Next.js 16, TypeScript, Tailwind CSS, shadcn/ui, GSAP, Vimeo",
     detail:
       "An online school where students can explore Bible courses and enrol from their phones.",
     screen: "tyrannus-detail",
@@ -220,7 +227,7 @@ export const sites: Site[] = [
       "A custom Shopify storefront for exploring Korean skincare by brand, product and skin concern.",
     screen: "hok-shop",
     label: "Shop skincare",
-    slug: "home-of-korean-beauty",
+    slug: "hok",
   },
   {
     key: "mojito",
@@ -228,8 +235,11 @@ export const sites: Site[] = [
     slug: "mojito",
     name: "Mojito",
     url: "https://mojiito.netlify.app/",
+    repo: github + "/mojito-landing",
     type: "Motion",
-    detail: "An interactive cocktail menu and recipe guide for Velvet Pour.",
+    year: "2026",
+    stack: "Vite, React.js, Tailwind CSS, GSAP, JavaScript",
+    detail: "An interactive cocktail menu website and recipe guide for Velvet Pour.",
     screen: "mojito-menu",
     label: "Drinks menu",
     sections: [
@@ -247,7 +257,10 @@ export const sites: Site[] = [
     slug: "savi-design-studio",
     name: "Savi Design Studio",
     url: "https://savidesignstudios.com/",
+    repo: github + "/savidesignstudio",
     type: "Studio",
+    year: "2026",
+    stack: "React.js, Vite, TypeScript, Motion, React Router",
     detail:
       "A portfolio for Savi Design Studio, showcasing the studio’s work for clients.",
     screen: "savi-work",
@@ -272,15 +285,20 @@ export const about = {
     "I’ve taught web development to over 200 students. When someone asks why a piece of code works, I often end up learning something too.",
   ],
   interestsTitle: "Outside engineering",
+  experiencesTitle: "Experiences",
   interests: [
     "My favourite way to unwind is a long conversation with family or friends. I love meeting new people, especially when a casual chat turns into a deep dive on a topic neither of us expected.",
     "I’m working on communicating better, and a big part of that for me is learning to listen. I also make time to grow in my faith in God.",
   ],
   photos: [
+    [7, "Daniel Okpara in the sunshine"],
     [1, "Sitting in a sunlit room"],
     [2, "Outside a wood-panelled building"],
     [8, "In my number 21 jersey"],
     [4, "Arms wide open under the sky"],
+    [6, "Smiling outdoors with friends"],
+    [3, "Wearing traditional attire with a friend"],
+    [5, "Close-up portrait in sunglasses"],
   ] as const,
 };
 export const profile = {
@@ -299,7 +317,6 @@ export const nav = {
   about: "About me",
   works: "Works",
   experience: "Experience",
-  resume: "Résumé",
   top: "Back to top",
   github: "GitHub",
   linkedin: "LinkedIn",
@@ -308,7 +325,6 @@ export const nav = {
   copy: "Copy email",
   copied: "Copied!",
   copyFailed: "Select the email to copy it manually.",
-  print: "Print or save PDF",
 };
 export const footerCopy = {
   title: "Let’s build what’s next.",
@@ -370,14 +386,6 @@ export const homeCopy = {
   ],
   featured: [projects[0], projects[2]],
 };
-export const resume = {
-  profileTitle: "Profile",
-  summary: `Software engineer with ${profile.experience} of experience building React and Next.js applications. I’ve worked on learning platforms, online stores, AI document search and cloud services.`,
-  projectsTitle: "Selected projects",
-  selected: projects.slice(0, 2),
-  educationTitle: "Education",
-  education: "B.Sc. Computer Engineering · University of Lagos",
-};
 export const bankOverlay = "/images/anthos/2.png";
 export const receipt = {
   title: "Payment received",
@@ -396,6 +404,7 @@ export const gallery = {
   mobile: "Mobile walkthrough",
   desktop: "Desktop walkthrough",
   visit: "Visit site",
+  source: "GitHub",
   tools: "Tools",
   close: "Close project",
   back: "Back to home",
@@ -416,6 +425,7 @@ export type Work = {
   blocks: StoryBlock[];
   study?: Study;
   link: Study["link"];
+  repo?: string | null;
 };
 function story(study?: Study, site?: Site) {
   const blocks: StoryBlock[] =
@@ -462,6 +472,7 @@ export const works: Work[] = [
       study,
       blocks: story(study, site),
       link: study?.link ?? { href: site.url, label: gallery.visit },
+      repo: study?.repo ?? site.repo ?? null,
     };
   }),
   ...projects

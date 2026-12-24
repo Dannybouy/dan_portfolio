@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Github, Linkedin, Mail, FileText } from "lucide-react";
+import { Github, Linkedin, Mail } from "lucide-react";
 import {
   profile,
   nav,
@@ -43,9 +43,6 @@ function Profiles() {
       <a href={"mailto:" + email} aria-label={nav.email}>
         <Mail />
       </a>
-      <Link href="/resume" aria-label={nav.resume}>
-        <FileText />
-      </Link>
     </div>
   );
 }

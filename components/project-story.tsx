@@ -1,13 +1,21 @@
 "use client";
 
 import Image from "next/image";
-import { ArrowUpRight, ChevronLeft, ChevronRight } from "lucide-react";
+import { ChevronLeft, ChevronRight, Github, Globe, Play } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { gallery, profile, type Work, type StoryBlock } from "@/lib/portfolio";
 import { Button } from "./ui/button";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "./ui/tooltip";
 import { Cover } from "./cover";
 import { Signature } from "./intro";
-import { display, textLink } from "./styles";
+import { display, row } from "./styles";
+
+const isVideoLink = (href: string) => /youtube\.com|youtu\.be|vimeo\.com/i.test(href);
 
 const ease = [0.22, 1, 0.36, 1] as const;
 function ProjectTitle({ work }: { work: Work }) {
@@ -103,11 +111,16 @@ export function ProjectStory({
   move: (by: number) => void;
 }) {
   const reduce = useReducedMotion();
-  const { site, study, link } = work;
+  const { site, study, link, repo } = work;
   const year = study?.year ?? site?.year;
   const stack = study?.stack ?? site?.stack;
+  const tools = stack
+    ?.split(",")
+    .map((item) => item.trim())
+    .filter(Boolean);
   return (
-    <article className="mx-auto w-[calc(100%-40px)] max-w-[600px] pt-[114px] pb-7 leading-[25px] tablet:w-[calc(100%-208px)] tablet:max-w-[864px] tablet:pt-[184px]">
+    <>
+      <article className="mx-auto w-[calc(100%-40px)] max-w-[600px] pt-[114px] leading-[25px] tablet:w-[calc(100%-208px)] tablet:max-w-[864px] tablet:pt-[184px]">
       <section
         className={
           "grid items-center gap-6 tablet:justify-between tablet:gap-10 " +
@@ -130,15 +143,66 @@ export function ProjectStory({
           {year && (
             <p className="mt-2.5 text-sm tracking-[.08em] text-muted">{year}</p>
           )}
-          {link && (
-            <a
-              className={textLink + " mt-3 min-h-8 text-muted"}
-              href={link.href}
-              target="_blank"
-              rel="noreferrer"
+          {tools && tools.length > 0 && (
+            <ul
+              className="mt-4 flex flex-wrap gap-1.5"
+              aria-label={gallery.tools}
             >
-              {link.label} <ArrowUpRight size={19} />
-            </a>
+              {tools.map((tool) => (
+                <li
+                  key={tool}
+                  className="rounded-full bg-soft px-3 py-1 text-xs font-medium leading-[1.45] text-body"
+                >
+                  {tool}
+                </li>
+              ))}
+            </ul>
+          )}
+          {(link || repo) && (
+            <TooltipProvider delayDuration={180}>
+              <div className="mt-4 flex items-center gap-2">
+                {link && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="secondary" size="icon" asChild>
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={link.label}
+                        >
+                          {isVideoLink(link.href) ? (
+                            <Play className="size-[17px] stroke-[1.7]" />
+                          ) : (
+                            <Globe className="size-[18px] stroke-[1.7]" />
+                          )}
+                        </a>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">{link.label}</TooltipContent>
+                  </Tooltip>
+                )}
+                {repo && (
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Button variant="secondary" size="icon" asChild>
+                        <a
+                          href={repo}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={gallery.source}
+                        >
+                          <Github className="size-[18px] stroke-[1.7]" />
+                        </a>
+                      </Button>
+                    </TooltipTrigger>
+                    <TooltipContent side="bottom">
+                      {gallery.source}
+                    </TooltipContent>
+                  </Tooltip>
+                )}
+              </div>
+            </TooltipProvider>
           )}
         </motion.div>
         <motion.div
@@ -185,12 +249,6 @@ export function ProjectStory({
             {media && <Media media={media} />}
           </section>
         ))}
-        {stack && (
-          <section>
-            <h2 className="mb-2 font-medium text-ink">{gallery.tools}</h2>
-            <p>{stack}</p>
-          </section>
-        )}
       </div>
       <nav className="mt-16 flex justify-between gap-2 tablet:hidden [&_button]:h-11 max-[360px]:[&_button]:gap-1 max-[360px]:[&_button]:px-2 max-[360px]:[&_button]:text-xs">
         <Button variant="secondary" onClick={() => move(-1)}>
@@ -202,14 +260,17 @@ export function ProjectStory({
           <ChevronRight />
         </Button>
       </nav>
-      <footer className="mt-20 flex items-center justify-between text-xs text-muted phone:text-sm">
-        <span className="w-16 text-accent">
-          <Signature compact />
-        </span>
-        <span>
-          © {new Date().getFullYear()} {profile.name}
-        </span>
+      </article>
+      <footer className="mx-auto mt-[90px] w-[calc(100%-40px)] max-w-[1480px] pb-7 phone:mt-[116px] phone:w-[87.5%]">
+        <div className={row}>
+          <span className="w-[60px] text-accent phone:w-[72px]">
+            <Signature compact />
+          </span>
+          <span className="text-[13px] text-muted phone:text-base">
+            © {new Date().getFullYear()} {profile.name}
+          </span>
+        </div>
       </footer>
-    </article>
+    </>
   );
 }

@@ -8,6 +8,7 @@ import { works, profile, gallery, nav } from "@/lib/portfolio";
 import { CloseButton, useWorkKeys } from "./controls";
 import { Signature } from "./intro";
 import { ProjectStory } from "./project-story";
+import { pageWidth } from "./styles";
 import { Button } from "./ui/button";
 
 const pathFor = (slug: string) => "/projects/" + slug;
@@ -119,7 +120,12 @@ export function ProjectViewer({
       data-project
       className="relative isolate h-dvh overflow-hidden bg-white"
     >
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 mx-auto flex h-[84px] w-[87.5%] max-w-[1480px] items-center">
+      <div
+        className={
+          pageWidth +
+          " pointer-events-none absolute inset-x-0 top-0 z-10 flex h-19.5 max-w-370 items-center phone:h-21"
+        }
+      >
         <div tabIndex={-1} autoFocus className="sr-only" role="status">
           {work.name}
         </div>
@@ -127,7 +133,7 @@ export function ProjectViewer({
         <Link
           href="/"
           aria-label={nav.home}
-          className="pointer-events-auto absolute left-1/2 w-[72px] -translate-x-1/2 text-accent"
+          className="pointer-events-auto absolute left-1/2 w-19.25 -translate-x-1/2 text-accent phone:w-22.5"
         >
           <Signature compact />
         </Link>

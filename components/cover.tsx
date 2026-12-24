@@ -4,10 +4,9 @@ import { bankOverlay, receipt, type projects } from "@/lib/portfolio";
 
 const backgrounds: Record<string, string> = {
   skimless: "bg-[linear-gradient(125deg,#b7abe9,#e6deff_54%,#bdaae9)]",
-  "home-of-korean-beauty":
-    "bg-[linear-gradient(122deg,#dfb391,#fae0be_52%,#d9a581)]",
+  hok: "bg-[linear-gradient(122deg,#dfb391,#fae0be_52%,#d9a581)]",
   "bank-of-anthos": "bg-[linear-gradient(120deg,#98baaa,#d5eadf_55%,#aacaba)]",
-  "payment-agent": "bg-[radial-gradient(ellipse_at_30%_0,#414a60,#161a22)]",
+  agentpay: "bg-[radial-gradient(ellipse_at_30%_0,#414a60,#161a22)]",
 };
 const zoom =
   "motion-safe:transition-transform motion-safe:duration-550 motion-safe:ease-out-quart motion-safe:group-hover/project:scale-[1.045]";
